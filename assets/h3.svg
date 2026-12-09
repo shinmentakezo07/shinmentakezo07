@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90">
-<style>@keyframes ink{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}</style>
-<rect width="1200" height="90" fill="#0b0b0d"/><text x="40" y="66" style="font:900 56px 'Yuji Syuku','Shippori Mincho','Noto Serif JP',serif;fill:#e63946">参</text>
-<text x="120" y="60" style="font:900 38px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:8px;fill:#f1e9d6">TRAINING RECORD</text>
-<path d="M720 45 H1160" stroke="#f1e9d6" stroke-width="3" stroke-dasharray="1200" style="animation:ink 2s ease-out both"/><circle cx="1160" cy="45" r="7" fill="#e63946"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110">
+<defs><pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.6" fill="#0b0b0d" opacity=".18"/></pattern>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol></defs><style>@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--h))}}
+@keyframes twirl{to{transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ink{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@keyframes cut{0%,68%{transform:translateX(-1500px)}76%,100%{transform:translateX(1500px)}}
+@keyframes flash{0%,70%,100%{opacity:0}73%{opacity:.55}}
+@keyframes split{0%,72%{transform:none}75%{transform:translate(7px,-5px)}82%,100%{transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(3) rotate(-30deg)}60%{opacity:1;transform:scale(.9) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes type{from{width:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes drift{to{transform:translateX(-1200px)}}</style>
+<path d="M14 20 L1186 12 L1180 98 L20 104Z" fill="#0b0b0d" filter="url(#rough)"/>
+<rect x="20" y="16" width="1160" height="84" fill="url(#ht)" opacity=".25"/>
+<circle cx="78" cy="58" r="34" fill="#e63946" filter="url(#rough)"/>
+<text x="78" y="76" text-anchor="middle" style="font:900 50px 'Yuji Syuku','Shippori Mincho','Noto Serif JP',serif;fill:#f1e9d6">参</text>
+<text x="136" y="66" style="font:900 40px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:9px;fill:#f1e9d6;animation:fade .6s both">TRAINING RECORD</text>
+<text x="138" y="88" style="font:700 11px 'JetBrains Mono','Fira Code',Consolas,monospace;letter-spacing:5px;fill:#d4a017">— 365 DAYS OF STEEL</text>
+<path d="M720 56 H1110" stroke="#f1e9d6" stroke-width="3" stroke-dasharray="400" style="--l:400;animation:ink 1.6s ease-out both"/>
+<path d="M1110 56 l14 -9 l14 9 l-14 9Z" fill="#e63946"/><circle cx="1160" cy="56" r="5" fill="#d4a017"/>
+</svg>

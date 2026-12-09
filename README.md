@@ -16,6 +16,14 @@
 
 <img src="./assets/hanko.svg" width="100%" alt="Tech stack"/>
 
+<a href="https://github.com/shinmentakezo07"><img src="./assets/connect.svg" width="100%" alt="Connect"/></a>
+
+<p>
+<img src="https://komarev.com/ghpvc/?username=shinmentakezo07&color=e63946&style=flat-square&label=VISITORS" alt="visitors"/>
+<a href="https://github.com/shinmentakezo07?tab=followers"><img src="https://img.shields.io/github/followers/shinmentakezo07?style=flat-square&color=0b0b0d&labelColor=e63946&label=FOLLOWERS" alt="followers"/></a>
+<a href="https://github.com/shinmentakezo07/wiwia"><img src="https://img.shields.io/github/stars/shinmentakezo07/wiwia?style=flat-square&color=0b0b0d&labelColor=d4a017&label=WIWIA%20STARS" alt="stars"/></a>
+</p>
+
 <img src="./assets/footer.svg" width="100%" alt="To be continued"/>
 
 </div>

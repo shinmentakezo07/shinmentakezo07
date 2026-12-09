@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220">
+<defs><pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.6" fill="#0b0b0d" opacity=".18"/></pattern>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol></defs><style>@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--h))}}
+@keyframes twirl{to{transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ink{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@keyframes cut{0%,68%{transform:translateX(-1500px)}76%,100%{transform:translateX(1500px)}}
+@keyframes flash{0%,70%,100%{opacity:0}73%{opacity:.55}}
+@keyframes split{0%,72%{transform:none}75%{transform:translate(7px,-5px)}82%,100%{transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(3) rotate(-30deg)}60%{opacity:1;transform:scale(.9) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes type{from{width:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes drift{to{transform:translateX(-1200px)}}</style>
+<rect width="1200" height="220" fill="#f1e9d6"/><rect width="1200" height="220" fill="url(#ht)" opacity=".6"/>
+<text x="600" y="48" text-anchor="middle" style="font:900 26px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:8px;fill:#0b0b0d">縁 · <tspan fill="#e63946">CROSS BLADES WITH ME</tspan></text>
+<g transform="translate(100 70)" style="animation:fade .5s 0.00s both"><rect width="280" height="80" fill="#0b0b0d"/><rect x="6" y="6" width="268" height="68" fill="none" stroke="#d4a017" stroke-width="1.5"/><text x="46" y="55" text-anchor="middle" style="font:900 36px 'Yuji Syuku','Shippori Mincho','Noto Serif JP',serif;fill:#e63946">門</text><text x="90" y="50" style="font:900 26px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:5px;fill:#f1e9d6">GITHUB</text></g><g transform="translate(460 70)" style="animation:fade .5s 0.15s both"><rect width="280" height="80" fill="#0b0b0d"/><rect x="6" y="6" width="268" height="68" fill="none" stroke="#d4a017" stroke-width="1.5"/><text x="46" y="55" text-anchor="middle" style="font:900 36px 'Yuji Syuku','Shippori Mincho','Noto Serif JP',serif;fill:#e63946">渦</text><text x="90" y="50" style="font:900 26px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:5px;fill:#f1e9d6">WIWIA</text></g><g transform="translate(820 70)" style="animation:fade .5s 0.30s both"><rect width="280" height="80" fill="#0b0b0d"/><rect x="6" y="6" width="268" height="68" fill="none" stroke="#d4a017" stroke-width="1.5"/><text x="46" y="55" text-anchor="middle" style="font:900 36px 'Yuji Syuku','Shippori Mincho','Noto Serif JP',serif;fill:#e63946">文</text><text x="90" y="50" style="font:900 26px Impact,'Bebas Neue','Arial Black',sans-serif;letter-spacing:5px;fill:#f1e9d6">CONTACT</text></g>
+<text x="600" y="190" text-anchor="middle" style="font:700 12px 'JetBrains Mono','Fira Code',Consolas,monospace;letter-spacing:4px;fill:#0b0b0d;opacity:.7">OPEN TO COLLABS · LLM GATEWAYS · BACKEND SYSTEMS</text>
+<rect x="6" y="6" width="1188" height="208" fill="none" stroke="#0b0b0d" stroke-width="7" filter="url(#rough)"/>
+</svg>

@@ -2,7 +2,7 @@
 
 <img src="./assets/hero.svg" width="100%" alt="新免武蔵 — Shinmen Takezo"/>
 
-<img src="./assets/sheet.svg" width="100%" alt="Character sheet"/>
+<img src="./assets/sheet.svg" width="100%" alt="Character sheet — 29 repos · 6 stars · 20 languages"/>
 
 <img src="./assets/h1.svg" width="100%" alt="The Main Quest"/>
 
@@ -10,11 +10,11 @@
 
 <img src="./assets/h3.svg" width="100%" alt="Training Record"/>
 
-<img src="./assets/battlelog.svg" width="100%" alt="Contribution stats"/>
+<img src="./assets/battlelog.svg" width="100%" alt="Battle log — 1,175 contributions over the last 365 days"/>
 
 <img src="./assets/h2.svg" width="100%" alt="Weapons of Choice"/>
 
-<img src="./assets/hanko.svg" width="100%" alt="Tech stack"/>
+<img src="./assets/hanko.svg" width="100%" alt="Tech stack — TypeScript · Python · Go · Rust · JS · Docker · Linux · AI"/>
 
 <a href="https://github.com/shinmentakezo07"><img src="./assets/connect.svg" width="100%" alt="Connect"/></a>
 

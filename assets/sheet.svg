@@ -5,17 +5,43 @@
 <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
 <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="paper"><feTurbulence baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol></defs>
+<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol>
+<symbol id="blossom" viewBox="-14 -14 28 28"><g fill="#e63946">
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(72)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(144)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(216)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(288)"/>
+</g><circle r="2.4" fill="#d4a017"/></symbol>
+<pattern id="wf" width="160" height="160" patternUnits="userSpaceOnUse">
+<g stroke="#0b0b0d" stroke-width=".8" opacity=".06" fill="none">
+<path d="M10 20 q30 -12 60 0"/><path d="M80 60 q40 14 70 -6"/>
+<path d="M20 100 q40 -18 80 4"/><path d="M110 130 q20 -10 44 2"/>
+<path d="M40 150 q24 -8 50 0"/><path d="M120 20 q18 8 34 -2"/>
+</g></pattern>
+<pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#0b0b0d" stroke-width="1.1" opacity=".2">
+<path d="M0 20 A20 20 0 0 1 40 20"/><path d="M5 20 A15 15 0 0 1 35 20"/>
+<path d="M10 20 A10 10 0 0 1 30 20"/><path d="M15 20 A5 5 0 0 1 25 20"/>
+<path d="M-20 10 A20 20 0 0 1 20 10"/><path d="M-15 10 A15 15 0 0 1 15 10"/>
+<path d="M-10 10 A10 10 0 0 1 10 10"/><path d="M-5 10 A5 5 0 0 1 5 10"/>
+<path d="M20 10 A20 20 0 0 1 60 10"/><path d="M25 10 A15 15 0 0 1 55 10"/>
+<path d="M30 10 A10 10 0 0 1 50 10"/><path d="M35 10 A5 5 0 0 1 45 10"/>
+</g></pattern></defs>
 <style>
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes blink{50%{opacity:0}}
 .lbl{font:800 15px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:2.5px;fill:#0b0b0d}
 .h{font:900 30px Impact,'Bebas Neue','Arial Narrow','Arial Black',sans-serif;letter-spacing:4px;fill:#0b0b0d}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect width="1200" height="380" fill="#f1e9d6"/>
 <rect width="1200" height="380" fill="#f1e9d6" filter="url(#paper)"/>
-<rect x="6" y="6" width="500" height="368" fill="url(#ht)" opacity=".75"/>
+<rect width="1200" height="380" fill="url(#wf)" opacity=".9"/>
+<rect width="1200" height="380" fill="url(#sg)" opacity=".16"/>
+<rect x="6" y="6" width="500" height="368" fill="url(#ht)" opacity=".4"/>
+<rect x="6" y="6" width="500" height="368" fill="url(#sg)" opacity=".3"/>
 <text x="40" y="64" class="h">参 · CHARACTER SHEET</text>
 <rect x="40" y="76" width="64" height="5" fill="#e63946"/>
 <text x="40" y="112" class="lbl">ROLE ....... FULL STACK DEVELOPER</text>
@@ -26,16 +52,19 @@
 <text x="40" y="242" class="lbl">SINCE ...... OCT 2025</text>
 <g transform="translate(40 276)"><g style="animation:fade .5s both">
 <rect width="146" height="84" fill="#0b0b0d"/>
+<path d="M0 0 L18 0 L0 18Z" fill="#e63946"/>
 <rect x="6" y="6" width="134" height="72" fill="none" stroke="#d4a017" stroke-width="1" opacity=".45"/>
 <text x="73" y="52" text-anchor="middle" style="font:900 42px Impact,'Bebas Neue','Arial Narrow','Arial Black',sans-serif;fill:#f1e9d6">29</text>
 <text x="73" y="72" text-anchor="middle" class="lbl" style="fill:#d4a017;font-size:11px">REPOS</text>
 </g></g><g transform="translate(196 276)"><g style="animation:fade .5s both">
 <rect width="146" height="84" fill="#0b0b0d"/>
+<path d="M0 0 L18 0 L0 18Z" fill="#e63946"/>
 <rect x="6" y="6" width="134" height="72" fill="none" stroke="#d4a017" stroke-width="1" opacity=".45"/>
 <text x="73" y="52" text-anchor="middle" style="font:900 42px Impact,'Bebas Neue','Arial Narrow','Arial Black',sans-serif;fill:#f1e9d6">6</text>
 <text x="73" y="72" text-anchor="middle" class="lbl" style="fill:#d4a017;font-size:11px">STARS</text>
 </g></g><g transform="translate(352 276)"><g style="animation:fade .5s both">
 <rect width="146" height="84" fill="#0b0b0d"/>
+<path d="M0 0 L18 0 L0 18Z" fill="#e63946"/>
 <rect x="6" y="6" width="134" height="72" fill="none" stroke="#d4a017" stroke-width="1" opacity=".45"/>
 <text x="73" y="52" text-anchor="middle" style="font:900 42px Impact,'Bebas Neue','Arial Narrow','Arial Black',sans-serif;fill:#f1e9d6">20</text>
 <text x="73" y="72" text-anchor="middle" class="lbl" style="fill:#d4a017;font-size:11px">BLADES</text>
@@ -43,47 +72,63 @@
 <line x1="520" y1="20" x2="520" y2="360" stroke="#0b0b0d" stroke-width="7"/>
 <text x="560" y="64" class="h">技 · <tspan fill="#e63946">MASTERY</tspan></text>
 <text x="1140" y="64" text-anchor="end" class="lbl" style="font-size:11px;fill:#e63946">TOP 5 · BY BYTES</text>
-<g transform="translate(0 0)"><g style="animation:fade .5s 0.25s both">
+<g><g style="animation:fade .5s 0.25s both">
 <text x="560" y="112" class="lbl">TYPESCRIPT</text>
 <text x="1140" y="112" class="lbl" text-anchor="end">LV.40</text>
-<rect x="560" y="122" width="580" height="16" fill="none" stroke="#0b0b0d" stroke-width="3"/>
-<rect x="563" y="125" width="227" height="10" fill="#e63946" style="transform-origin:563px 0;animation:grow 1.2s 0.45s cubic-bezier(.2,.9,.2,1) both"/>
-<line x1="703.5" y1="122" x2="703.5" y2="138" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="847" y1="122" x2="847" y2="138" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="990.5" y1="122" x2="990.5" y2="138" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-</g></g><g transform="translate(0 0)"><g style="animation:fade .5s 0.40s both">
+<path d="M592 129 H1092" stroke="#0b0b0d" stroke-width="1.5" stroke-dasharray="3 6" opacity=".18"/>
+<rect x="560" y="118" width="24" height="22" fill="#0b0b0d"/>
+<path d="M565 129 l4 -4 l4 4 l-4 4Z" fill="#e63946"/><path d="M575 129 l4 -4 l4 4 l-4 4Z" fill="#e63946"/>
+<rect x="585" y="115" width="5" height="28" fill="#d4a017" stroke="#0b0b0d" stroke-width="1.5"/>
+<g style="transform-origin:592px 129px;animation:grow 1.2s 0.45s cubic-bezier(.2,.9,.2,1) both">
+<path d="M592 121 H775.7 L789.7 129 L775.7 137 H592 Z" fill="#e63946"/>
+<path d="M595 125 H775.7" stroke="#f1e9d6" stroke-width="1.5" opacity=".35"/>
+</g>
+</g></g><g><g style="animation:fade .5s 0.40s both">
 <text x="560" y="158" class="lbl">PYTHON</text>
 <text x="1140" y="158" class="lbl" text-anchor="end">LV.33</text>
-<rect x="560" y="168" width="580" height="16" fill="none" stroke="#0b0b0d" stroke-width="3"/>
-<rect x="563" y="171" width="187" height="10" fill="#0b0b0d" style="transform-origin:563px 0;animation:grow 1.2s 0.60s cubic-bezier(.2,.9,.2,1) both"/>
-<line x1="703.5" y1="168" x2="703.5" y2="184" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="847" y1="168" x2="847" y2="184" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="990.5" y1="168" x2="990.5" y2="184" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-</g></g><g transform="translate(0 0)"><g style="animation:fade .5s 0.55s both">
+<path d="M592 175 H1092" stroke="#0b0b0d" stroke-width="1.5" stroke-dasharray="3 6" opacity=".18"/>
+<rect x="560" y="164" width="24" height="22" fill="#0b0b0d"/>
+<path d="M565 175 l4 -4 l4 4 l-4 4Z" fill="#e63946"/><path d="M575 175 l4 -4 l4 4 l-4 4Z" fill="#e63946"/>
+<rect x="585" y="161" width="5" height="28" fill="#d4a017" stroke="#0b0b0d" stroke-width="1.5"/>
+<g style="transform-origin:592px 175px;animation:grow 1.2s 0.60s cubic-bezier(.2,.9,.2,1) both">
+<path d="M592 167 H741.1 L755.1 175 L741.1 183 H592 Z" fill="#0b0b0d"/>
+<path d="M595 171 H741.1" stroke="#f1e9d6" stroke-width="1.5" opacity=".35"/>
+</g>
+</g></g><g><g style="animation:fade .5s 0.55s both">
 <text x="560" y="204" class="lbl">GO</text>
 <text x="1140" y="204" class="lbl" text-anchor="end">LV.20</text>
-<rect x="560" y="214" width="580" height="16" fill="none" stroke="#0b0b0d" stroke-width="3"/>
-<rect x="563" y="217" width="113" height="10" fill="#0b0b0d" style="transform-origin:563px 0;animation:grow 1.2s 0.75s cubic-bezier(.2,.9,.2,1) both"/>
-<line x1="703.5" y1="214" x2="703.5" y2="230" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="847" y1="214" x2="847" y2="230" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="990.5" y1="214" x2="990.5" y2="230" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-</g></g><g transform="translate(0 0)"><g style="animation:fade .5s 0.70s both">
+<path d="M592 221 H1092" stroke="#0b0b0d" stroke-width="1.5" stroke-dasharray="3 6" opacity=".18"/>
+<rect x="560" y="210" width="24" height="22" fill="#0b0b0d"/>
+<path d="M565 221 l4 -4 l4 4 l-4 4Z" fill="#e63946"/><path d="M575 221 l4 -4 l4 4 l-4 4Z" fill="#e63946"/>
+<rect x="585" y="207" width="5" height="28" fill="#d4a017" stroke="#0b0b0d" stroke-width="1.5"/>
+<g style="transform-origin:592px 221px;animation:grow 1.2s 0.75s cubic-bezier(.2,.9,.2,1) both">
+<path d="M592 213 H676.3 L690.3 221 L676.3 229 H592 Z" fill="#0b0b0d"/>
+<path d="M595 217 H676.3" stroke="#f1e9d6" stroke-width="1.5" opacity=".35"/>
+</g>
+</g></g><g><g style="animation:fade .5s 0.70s both">
 <text x="560" y="250" class="lbl">RUST</text>
 <text x="1140" y="250" class="lbl" text-anchor="end">LV.04</text>
-<rect x="560" y="260" width="580" height="16" fill="none" stroke="#0b0b0d" stroke-width="3"/>
-<rect x="563" y="263" width="20" height="10" fill="#0b0b0d" style="transform-origin:563px 0;animation:grow 1.2s 0.90s cubic-bezier(.2,.9,.2,1) both"/>
-<line x1="703.5" y1="260" x2="703.5" y2="276" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="847" y1="260" x2="847" y2="276" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="990.5" y1="260" x2="990.5" y2="276" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-</g></g><g transform="translate(0 0)"><g style="animation:fade .5s 0.85s both">
+<path d="M592 267 H1092" stroke="#0b0b0d" stroke-width="1.5" stroke-dasharray="3 6" opacity=".18"/>
+<rect x="560" y="256" width="24" height="22" fill="#0b0b0d"/>
+<path d="M565 267 l4 -4 l4 4 l-4 4Z" fill="#e63946"/><path d="M575 267 l4 -4 l4 4 l-4 4Z" fill="#e63946"/>
+<rect x="585" y="253" width="5" height="28" fill="#d4a017" stroke="#0b0b0d" stroke-width="1.5"/>
+<g style="transform-origin:592px 267px;animation:grow 1.2s 0.90s cubic-bezier(.2,.9,.2,1) both">
+<path d="M592 259 H601.6 L609.5 267 L601.6 275 H592 Z" fill="#0b0b0d"/>
+<path d="M595 263 H601.6" stroke="#f1e9d6" stroke-width="1.5" opacity=".35"/>
+</g>
+</g></g><g><g style="animation:fade .5s 0.85s both">
 <text x="560" y="296" class="lbl">JAVASCRIPT</text>
 <text x="1140" y="296" class="lbl" text-anchor="end">LV.03</text>
-<rect x="560" y="306" width="580" height="16" fill="none" stroke="#0b0b0d" stroke-width="3"/>
-<rect x="563" y="309" width="19" height="10" fill="#0b0b0d" style="transform-origin:563px 0;animation:grow 1.2s 1.05s cubic-bezier(.2,.9,.2,1) both"/>
-<line x1="703.5" y1="306" x2="703.5" y2="322" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="847" y1="306" x2="847" y2="322" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
-<line x1="990.5" y1="306" x2="990.5" y2="322" stroke="#f1e9d6" stroke-width="1.5" opacity=".4"/>
+<path d="M592 313 H1092" stroke="#0b0b0d" stroke-width="1.5" stroke-dasharray="3 6" opacity=".18"/>
+<rect x="560" y="302" width="24" height="22" fill="#0b0b0d"/>
+<path d="M565 313 l4 -4 l4 4 l-4 4Z" fill="#e63946"/><path d="M575 313 l4 -4 l4 4 l-4 4Z" fill="#e63946"/>
+<rect x="585" y="299" width="5" height="28" fill="#d4a017" stroke="#0b0b0d" stroke-width="1.5"/>
+<g style="transform-origin:592px 313px;animation:grow 1.2s 1.05s cubic-bezier(.2,.9,.2,1) both">
+<path d="M592 305 H601.0 L608.3 313 L601.0 321 H592 Z" fill="#0b0b0d"/>
+<path d="M595 309 H601.0" stroke="#f1e9d6" stroke-width="1.5" opacity=".35"/>
+</g>
 </g></g>
+<g transform="translate(1104 316)"><rect width="42" height="42" fill="none" stroke="#e63946" stroke-width="4" filter="url(#rough)"/><text x="21" y="32" text-anchor="middle" style="font:900 28px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">武</text></g>
 <text x="560" y="354" class="lbl" style="font-size:11px;opacity:.55">MEASURED ACROSS 29 OWNED REPOS · UPDATED 2026-12-29</text>
 <rect x="6" y="6" width="1188" height="368" fill="none" stroke="#0b0b0d" stroke-width="7" filter="url(#rough)"/>
 </svg>

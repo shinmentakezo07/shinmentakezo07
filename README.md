@@ -10,7 +10,7 @@
 
 <img src="./assets/h3.svg" width="100%" alt="Training Record"/>
 
-<img src="./assets/battlelog.svg" width="100%" alt="Battle log — 1,175 contributions over the last 365 days"/>
+<img src="./assets/battlelog.svg" width="100%" alt="Battle log — 1,176 contributions over the last 365 days"/>
 
 <img src="./assets/h2.svg" width="100%" alt="Weapons of Choice"/>
 

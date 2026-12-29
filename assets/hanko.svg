@@ -5,59 +5,112 @@
 <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
 <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="paper"><feTurbulence baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol></defs>
-<style>@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(var(--r))}}</style>
+<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol>
+<symbol id="blossom" viewBox="-14 -14 28 28"><g fill="#e63946">
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(72)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(144)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(216)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(288)"/>
+</g><circle r="2.4" fill="#d4a017"/></symbol>
+<pattern id="wf" width="160" height="160" patternUnits="userSpaceOnUse">
+<g stroke="#0b0b0d" stroke-width=".8" opacity=".06" fill="none">
+<path d="M10 20 q30 -12 60 0"/><path d="M80 60 q40 14 70 -6"/>
+<path d="M20 100 q40 -18 80 4"/><path d="M110 130 q20 -10 44 2"/>
+<path d="M40 150 q24 -8 50 0"/><path d="M120 20 q18 8 34 -2"/>
+</g></pattern>
+<pattern id="sg" width="40" height="20" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#0b0b0d" stroke-width="1.1" opacity=".2">
+<path d="M0 20 A20 20 0 0 1 40 20"/><path d="M5 20 A15 15 0 0 1 35 20"/>
+<path d="M10 20 A10 10 0 0 1 30 20"/><path d="M15 20 A5 5 0 0 1 25 20"/>
+<path d="M-20 10 A20 20 0 0 1 20 10"/><path d="M-15 10 A15 15 0 0 1 15 10"/>
+<path d="M-10 10 A10 10 0 0 1 10 10"/><path d="M-5 10 A5 5 0 0 1 5 10"/>
+<path d="M20 10 A20 20 0 0 1 60 10"/><path d="M25 10 A15 15 0 0 1 55 10"/>
+<path d="M30 10 A10 10 0 0 1 50 10"/><path d="M35 10 A5 5 0 0 1 45 10"/>
+</g></pattern></defs>
+<style>
+@keyframes stamp{0%{opacity:0;transform:scale(2.4) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--h))}}
+@keyframes twirl{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 <rect width="1200" height="200" fill="#f1e9d6"/>
 <rect width="1200" height="200" fill="#f1e9d6" filter="url(#paper)"/>
-<rect width="1200" height="200" fill="url(#ht)" opacity=".35"/>
+<rect width="1200" height="200" fill="url(#wf)" opacity=".9"/>
+<rect width="1200" height="200" fill="url(#sg)" opacity=".28"/>
 <g transform="translate(85 100)"><g style="animation:stamp .5s 0.00s cubic-bezier(.3,1.7,.5,1) both;--r:-8deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">型</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">TS</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">型</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">TS</text>
 </g></g><g transform="translate(232 100)"><g style="animation:stamp .5s 0.12s cubic-bezier(.3,1.7,.5,1) both;--r:4deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">蛇</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">PY</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">蛇</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">PY</text>
 </g></g><g transform="translate(379 100)"><g style="animation:stamp .5s 0.24s cubic-bezier(.3,1.7,.5,1) both;--r:-3deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">囲</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">GO</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">囲</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">GO</text>
 </g></g><g transform="translate(526 100)"><g style="animation:stamp .5s 0.36s cubic-bezier(.3,1.7,.5,1) both;--r:7deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">錆</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">RS</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">錆</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">RS</text>
 </g></g><g transform="translate(673 100)"><g style="animation:stamp .5s 0.48s cubic-bezier(.3,1.7,.5,1) both;--r:-5deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">脚</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">JS</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">脚</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">JS</text>
 </g></g><g transform="translate(820 100)"><g style="animation:stamp .5s 0.60s cubic-bezier(.3,1.7,.5,1) both;--r:6deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">鯨</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">DK</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">鯨</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">DK</text>
 </g></g><g transform="translate(967 100)"><g style="animation:stamp .5s 0.72s cubic-bezier(.3,1.7,.5,1) both;--r:-6deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">企</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">LX</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">企</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">LX</text>
 </g></g><g transform="translate(1114 100)"><g style="animation:stamp .5s 0.84s cubic-bezier(.3,1.7,.5,1) both;--r:5deg">
-<circle r="52" fill="#f1e9d6" fill-opacity=".5"/>
-<circle r="52" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
-<circle r="43" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
-<text y="7" text-anchor="middle" style="font:900 44px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">智</text>
-<text y="36" text-anchor="middle" style="font:800 12px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">AI</text>
+<circle r="62" fill="#0b0b0d" opacity=".035"/>
+<circle r="56" fill="#f1e9d6" fill-opacity=".6"/>
+<circle r="56" fill="none" stroke="#e63946" stroke-width="6" filter="url(#rough)"/>
+<circle r="47" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
+<circle cx="0" cy="-56" r="2.2" fill="#d4a017"/><circle cx="56" cy="0" r="2.2" fill="#d4a017"/>
+<circle cx="0" cy="56" r="2.2" fill="#d4a017"/><circle cx="-56" cy="0" r="2.2" fill="#d4a017"/>
+<text y="8" text-anchor="middle" style="font:900 48px 'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;fill:#e63946">智</text>
+<text y="39" text-anchor="middle" style="font:800 13px 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;fill:#e63946;letter-spacing:2px">AI</text>
 </g></g>
+<g style="animation:fall 9.5s linear -8.0s infinite;--dx:-77px;--h:240px"><use href="#petal" x="818" y="-30" width="9" height="9" opacity="0.61" style="transform-box:fill-box;transform-origin:center;animation:twirl 3.2s linear infinite"/></g><g style="animation:fall 9.1s linear -1.0s infinite;--dx:-92px;--h:240px"><use href="#petal" x="757" y="-30" width="11" height="11" opacity="0.65" style="transform-box:fill-box;transform-origin:center;animation:twirl 3.0s linear infinite"/></g><g style="animation:fall 9.9s linear -4.4s infinite;--dx:-64px;--h:240px"><use href="#petal" x="338" y="-30" width="11" height="11" opacity="0.84" style="transform-box:fill-box;transform-origin:center;animation:twirl 3.3s linear infinite"/></g><g style="animation:fall 7.3s linear -2.1s infinite;--dx:-124px;--h:240px"><use href="#petal" x="1006" y="-30" width="9" height="9" opacity="0.70" style="transform-box:fill-box;transform-origin:center;animation:twirl 2.4s linear infinite"/></g><g style="animation:fall 9.6s linear -5.5s infinite;--dx:-157px;--h:240px"><use href="#petal" x="992" y="-30" width="13" height="13" opacity="0.61" style="transform-box:fill-box;transform-origin:center;animation:twirl 3.2s linear infinite"/></g>
 <rect x="6" y="6" width="1188" height="188" fill="none" stroke="#0b0b0d" stroke-width="7" filter="url(#rough)"/>
 </svg>

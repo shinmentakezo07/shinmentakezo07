@@ -5,12 +5,36 @@
 <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".02 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
 <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="paper"><feTurbulence baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol></defs>
+<symbol id="petal" viewBox="-10 -10 20 20"><path d="M0 -9 C7 -6 7 4 0 9 C-7 4 -7 -6 0 -9Z" fill="#e63946"/></symbol>
+<symbol id="blossom" viewBox="-14 -14 28 28"><g fill="#e63946">
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(72)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(144)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(216)"/>
+<path d="M0 -11 C5 -8 5 -2 0 0 C-5 -2 -5 -8 0 -11Z" transform="rotate(288)"/>
+</g><circle r="2.4" fill="#d4a017"/></symbol>
+<pattern id="wf" width="160" height="160" patternUnits="userSpaceOnUse">
+<g stroke="#0b0b0d" stroke-width=".8" opacity=".06" fill="none">
+<path d="M10 20 q30 -12 60 0"/><path d="M80 60 q40 14 70 -6"/>
+<path d="M20 100 q40 -18 80 4"/><path d="M110 130 q20 -10 44 2"/>
+<path d="M40 150 q24 -8 50 0"/><path d="M120 20 q18 8 34 -2"/>
+</g></pattern>
+<pattern id="sgl" width="40" height="20" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#f1e9d6" stroke-width="1.1" opacity=".2">
+<path d="M0 20 A20 20 0 0 1 40 20"/><path d="M5 20 A15 15 0 0 1 35 20"/>
+<path d="M10 20 A10 10 0 0 1 30 20"/><path d="M15 20 A5 5 0 0 1 25 20"/>
+<path d="M-20 10 A20 20 0 0 1 20 10"/><path d="M-15 10 A15 15 0 0 1 15 10"/>
+<path d="M-10 10 A10 10 0 0 1 10 10"/><path d="M-5 10 A5 5 0 0 1 5 10"/>
+<path d="M20 10 A20 20 0 0 1 60 10"/><path d="M25 10 A15 15 0 0 1 55 10"/>
+<path d="M30 10 A10 10 0 0 1 50 10"/><path d="M35 10 A5 5 0 0 1 45 10"/>
+</g></pattern></defs>
 <style>
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes ink{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <path d="M14 20 L1186 12 L1180 98 L20 104Z" fill="#0b0b0d" filter="url(#rough)"/>
+<rect x="20" y="16" width="1160" height="84" fill="url(#sgl)" opacity=".22"/>
 <rect x="20" y="16" width="1160" height="84" fill="url(#ht)" opacity=".25"/>
 <circle cx="78" cy="58" r="34" fill="#e63946" filter="url(#rough)"/>
 <circle cx="78" cy="58" r="27" fill="none" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>
